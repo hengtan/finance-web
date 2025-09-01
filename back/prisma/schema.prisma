@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  budgets   Budget[]
+  expenses  Expense[]
+}
+
+model Budget {
+  id        String   @id @default(cuid())
+  userId    String
+  month     Int
+  year      Int
+  income    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id])
+  targets   Target[]
+  expenses  Expense[]
+
+  @@unique([userId, month, year])
+}
+
+model Target {
+  id        String   @id @default(cuid())
+  budgetId  String
+  category  String
+  percent   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  budget    Budget   @relation(fields: [budgetId], references: [id])
+  @@unique([budgetId, category])
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  userId      String
+  budgetId    String
+  category    String
+  name        String
+  amount      Int
+  date        DateTime
+  note        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  receiptRef  String?
+
+  user   User   @relation(fields: [userId], references: [id])
+  budget Budget @relation(fields: [budgetId], references: [id])
+}

@@ -1,0 +1,91 @@
+/* app/globals.css */
+@import "tailwindcss";
+
+/* ---------- THEME TOKENS (dark-first, shadcn pattern) ---------- */
+:root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+
+    --muted: 240 5% 18%;
+    --muted-foreground: 240 5% 68%;
+
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --card: 240 8% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --border: 240 7% 20%;
+    --input: 240 7% 20%;
+    --ring: 263 70% 55%;
+
+    --primary: 263 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 80% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 160 85% 45%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --radius: 1rem;
+}
+
+html {
+    color-scheme: dark;
+}
+
+*, ::before, ::after {
+    border-color: hsl(var(--border));
+}
+
+body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- NICE BACKDROP HELPERS ---------- */
+
+/* Subtle grid overlay faded by radial mask */
+.bg-grid-fade {
+    background-image:
+            linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px;
+    mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+    opacity: .06;
+}
+
+/* Soft vignette at edges */
+.vignette {
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+}
+
+/* ---------- UTILITIES LAYER ---------- */
+@layer utilities {
+    .page-px { @apply px-4 sm:px-6 lg:px-8; }
+    .page-py { @apply py-8 sm:py-10 lg:py-12; }
+    .container-3xl { @apply max-w-7xl mx-auto; }
+    .recharts-wrapper:has(.recharts-default-tooltip) + .center-fade {
+        opacity: .8;
+    }
+    .no-scrollbar {
+        scrollbar-width: none;           /* Firefox */
+    }
+    .no-scrollbar::-webkit-scrollbar { /* Chrome/Safari */
+        display: none;
+    }
+}
+
+/* Selection highlight */
+::selection {
+    background: hsl(var(--primary) / .24);
+    color: hsl(var(--foreground));
+}
